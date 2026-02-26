@@ -1,22 +1,50 @@
-import { addToHistory, getHistory, removeFromHistory, clearHistory, parseEpisodeUrl } from './lib/storage.js';
+import {
+  addToHistory,
+  getHistory,
+  removeFromHistory,
+  clearHistory,
+  parseEpisodeUrl,
+  getCartoonName,
+  groupByCartoon,
+} from './lib/storage.js';
+
+function detectCartoonFromPage(season, episode) {
+  const pageText = document.body?.innerText || '';
+  const re = new RegExp(
+    `(.+?)\\s+${season}\\s+сезон\\s+${episode}\\s+серія`,
+    'm',
+  );
+  const match = pageText.match(re);
+  if (match) {
+    const raw = match[1].trim().split('\n').pop().trim();
+    if (raw && raw.length < 60) return raw;
+  }
+  return null;
+}
 
 function getEpisodeInfo() {
   const url = window.location.href;
   const parsed = parseEpisodeUrl(url);
   if (!parsed) return null;
 
+  const { season, episode, cartoonSlug } = parsed;
+
   const titleEl = document.querySelector('h1')
     || document.querySelector('.short-title')
     || document.querySelector('title');
   const title = titleEl
     ? titleEl.textContent.trim()
-    : `Сезон ${parsed.season}, Серія ${parsed.episode}`;
+    : `Сезон ${season}, Серія ${episode}`;
+
+  const cartoon =
+    detectCartoonFromPage(season, episode) || getCartoonName(cartoonSlug);
 
   return {
     url: url.split('?')[0].split('#')[0],
     title,
-    season: parsed.season,
-    episode: parsed.episode,
+    cartoon,
+    season,
+    episode,
   };
 }
 
@@ -71,6 +99,7 @@ function createPanel() {
     const filtered = history.filter(
       (item) =>
         item.title.toLowerCase().includes(query) ||
+        (item.cartoon || '').toLowerCase().includes(query) ||
         `s${String(item.season).padStart(2, '0')}e${String(item.episode).padStart(2, '0')}`.includes(query),
     );
     renderList(panel, filtered);
@@ -88,14 +117,24 @@ function renderList(panel, items) {
     return;
   }
 
-  listEl.innerHTML = items.map((item) => `
-    <a href="${escapeHtml(item.url)}" class="sua-item ${item.url === currentUrl ? 'sua-current' : ''}">
-      <div class="sua-item-top">
-        <span class="sua-badge">S${String(item.season).padStart(2, '0')}E${String(item.episode).padStart(2, '0')}</span>
-        <span class="sua-item-title">${escapeHtml(item.title)}</span>
+  const groups = groupByCartoon(items);
+
+  listEl.innerHTML = groups.map((group) => `
+    <div class="sua-group">
+      <div class="sua-group-header">
+        <span class="sua-group-name">${escapeHtml(group.name)}</span>
+        <span class="sua-group-count">${group.items.length}</span>
       </div>
-      <div class="sua-item-date">${formatDate(item.watchedAt)}</div>
-    </a>
+      ${group.items.map((item) => `
+        <a href="${escapeHtml(item.url)}" class="sua-item ${item.url === currentUrl ? 'sua-current' : ''}">
+          <div class="sua-item-top">
+            <span class="sua-badge">S${String(item.season).padStart(2, '0')}E${String(item.episode).padStart(2, '0')}</span>
+            <span class="sua-item-title">${escapeHtml(item.title)}</span>
+          </div>
+          <div class="sua-item-date">${formatDate(item.watchedAt)}</div>
+        </a>
+      `).join('')}
+    </div>
   `).join('');
 
   listEl.querySelectorAll('.sua-item').forEach((el) => {

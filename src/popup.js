@@ -1,4 +1,4 @@
-import { getHistory, clearHistory } from './lib/storage.js';
+import { getHistory, clearHistory, groupByCartoon } from './lib/storage.js';
 
 function formatDate(timestamp) {
   const d = new Date(timestamp);
@@ -23,14 +23,24 @@ function renderList(items) {
     return;
   }
 
-  listEl.innerHTML = items.map((item) => `
-    <a href="${escapeHtml(item.url)}" target="_blank" class="item" data-url="${escapeHtml(item.url)}">
-      <div class="item-top">
-        <span class="badge">S${String(item.season).padStart(2, '0')}E${String(item.episode).padStart(2, '0')}</span>
-        <span class="item-title">${escapeHtml(item.title)}</span>
+  const groups = groupByCartoon(items);
+
+  listEl.innerHTML = groups.map((group) => `
+    <div class="group">
+      <div class="group-header">
+        <span class="group-name">${escapeHtml(group.name)}</span>
+        <span class="group-count">${group.items.length}</span>
       </div>
-      <div class="item-date">${formatDate(item.watchedAt)}</div>
-    </a>
+      ${group.items.map((item) => `
+        <a href="${escapeHtml(item.url)}" target="_blank" class="item">
+          <div class="item-top">
+            <span class="badge">S${String(item.season).padStart(2, '0')}E${String(item.episode).padStart(2, '0')}</span>
+            <span class="item-title">${escapeHtml(item.title)}</span>
+          </div>
+          <div class="item-date">${formatDate(item.watchedAt)}</div>
+        </a>
+      `).join('')}
+    </div>
   `).join('');
 }
 
@@ -41,7 +51,8 @@ async function loadAndRender(filter = '') {
     ? history.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
-          `s${String(item.season).padStart(2, '0')}e${String(item.episode).padStart(2, '0')}`.includes(q),
+        (item.cartoon || '').toLowerCase().includes(q) ||
+        `s${String(item.season).padStart(2, '0')}e${String(item.episode).padStart(2, '0')}`.includes(q),
     )
     : history;
   renderList(filtered);
