@@ -1,0 +1,221 @@
+#sua-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #fdd835;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+#sua-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+#sua-history-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  z-index: 999998;
+  width: 380px;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  transition: right 0.3s ease;
+}
+
+#sua-history-panel.sua-open {
+  right: 0;
+}
+
+.sua-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: #16213e;
+  border-bottom: 1px solid #0f3460;
+  flex-shrink: 0;
+}
+
+.sua-logo {
+  font-size: 24px;
+}
+
+.sua-title {
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+  color: #fdd835;
+}
+
+.sua-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.sua-btn {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: background 0.15s;
+}
+
+.sua-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sua-search {
+  padding: 12px 16px;
+  flex-shrink: 0;
+}
+
+.sua-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  background: #16213e;
+  color: #e0e0e0;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.sua-search-input::placeholder {
+  color: #666;
+}
+
+.sua-search-input:focus {
+  border-color: #fdd835;
+}
+
+.sua-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+}
+
+.sua-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sua-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sua-body::-webkit-scrollbar-thumb {
+  background: #0f3460;
+  border-radius: 3px;
+}
+
+.sua-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sua-item {
+  display: block;
+  position: relative;
+  padding: 12px;
+  background: #16213e;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #e0e0e0;
+  transition: background 0.15s, transform 0.1s;
+  border: 1px solid transparent;
+}
+
+.sua-item:hover {
+  background: #1a2744;
+  transform: translateX(-2px);
+}
+
+.sua-item.sua-current {
+  border-color: #fdd835;
+  background: #1c2a4a;
+}
+
+.sua-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sua-badge {
+  background: #fdd835;
+  color: #1a1a2e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.sua-item-title {
+  font-size: 13px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  padding-right: 20px;
+}
+
+.sua-item-date {
+  font-size: 11px;
+  color: #777;
+}
+
+.sua-item-delete {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.sua-item:hover .sua-item-delete {
+  opacity: 1;
+}
+
+.sua-item-delete:hover {
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.1);
+}
+
+.sua-empty {
+  text-align: center;
+  color: #666;
+  padding: 40px 0;
+  font-size: 14px;
+}

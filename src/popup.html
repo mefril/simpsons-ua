@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <span class="popup-logo">📺</span>
+      <h1>Simpsons UA</h1>
+    </div>
+    <div class="popup-actions">
+      <input type="text" id="search" placeholder="Пошук серій..." />
+      <button id="clear-btn" title="Очистити історію">🗑️ Очистити</button>
+    </div>
+    <div class="popup-stats">
+      <span id="stats"></span>
+    </div>
+    <div id="list" class="popup-list"></div>
+    <div class="popup-footer">
+      <a href="https://simpsonsua.tv/" target="_blank">simpsonsua.tv</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
